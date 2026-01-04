@@ -1,0 +1,37 @@
+appId: com.clinic.desktop
+productName: "عيادة زراعة الشعر"
+directories:
+  output: dist-electron
+  buildResources: resources
+files:
+  - dist/**/*
+  - electron/main.js
+  - electron/preload.js
+  - package.json
+  - node_modules/**/*
+  - resources/**/*
+
+win:
+  target:
+    - portable
+  certificateFile: false
+  certificatePassword: false
+  sign: false
+  signingHashAlgorithms: null
+
+portable:
+  artifactName: "${productName}-${version}-portable.exe"
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "عيادة زراعة الشعر"
+
+protocols:
+  - name: My Protocol
+    schemes:
+      - myapp
+
+publish: null
